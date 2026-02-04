@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sera</title>
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Anime.js (CDN + local fallback) -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script>
+        window.addEventListener('error', () => {
+            if (!window.anime) {
+                const s = document.createElement('script');
+                s.defer = true;
+                s.src = 'js/anime.min.js';
+                document.head.appendChild(s);
+            }
+        }, { once: true });
+    </script>
+
+    <script defer src="js/script.js"></script>
+</head>
+
+<body>
+
+    <!-- Background particles (behind everything) -->
+    <canvas id="bg-particles" aria-hidden="true"></canvas>
+
+    <!-- Splash -->
+    <div id="splash-screen">
+        <div class="splash-row">
+            <img src="image/logo.png" alt="sera logo" class="splash-logo" />
+            <div class="splash-text">
+                <span class="sera-name">sera</span>
+                <!-- Heart for splash (its own class so we can animate opacity) -->
+                <svg class="heart-svg splash-heart" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
+                    <path d="M12 21s-6.2-4.35-9-8.28C1.5 9.5 3.42 5 7.5 5c2.05 0 3.57 1.2 4.5 2.67C13.93 6.2 15.45 5 17.5 5
+                   c4.08 0 6 4.5 4.5 7.72C18.2 16.65 12 21 12 21z" fill="none" stroke="#FF4FA3" stroke-width="2.8"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- App -->
+    <div id="app" style="display:none; opacity:0;">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <img src="image/logo.png" class="brand-logo" alt="sera logo" />
+                    <span class="brand-name">sera</span>
+                    <svg class="heart-svg brand-heart" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <path d="M12 21s-6.2-4.35-9-8.28C1.5 9.5 3.42 5 7.5 5c2.05 0 3.57 1.2 4.5 2.67C13.93 6.2 15.45 5 17.5 5
+                     c4.08 0 6 4.5 4.5 7.72C18.2 16.65 12 21 12 21z" fill="none" stroke="#FF4FA3" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+
+                <button id="newChatBtn" class="new-chat">+ New chat</button>
+                <div class="sidebar-toggle" id="sidebarToggle" title="Collapse sidebar">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                        <path d="M16 5l-8 7 8 7" stroke="#9D4EDD" stroke-width="2.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="convos" id="convoList">
+                <div class="empty">No conversations yet</div>
+            </div>
+        </aside>
+        <!-- Collapsed sidebar -->
+        <aside class="sidebar-collapsed" id="sidebarCollapsed" style="display:none;">
+            <div class="collapsed-logo-wrap">
+                <img src="image/logo.png" class="collapsed-logo" alt="sera logo" id="collapsedExpandBtn"
+                    title="Expand sidebar" />
+                <svg class="heart-svg collapsed-heart" viewBox="0 0 24 24">
+                    <path d="M12 21s-6.2-4.35-9-8.28C1.5 9.5 3.42 5 7.5 5c2.05 0 3.57 1.2 4.5 2.67C13.93 6.2 15.45 5 17.5 5
+             c4.08 0 6 4.5 4.5 7.72C18.2 16.65 12 21 12 21z" fill="none" stroke="#FF4FA3" stroke-width="2.8"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+            <button class="collapsed-new-chat" id="collapsedNewChatBtn" title="New chat">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 5v14M5 12h14" stroke="#9D4EDD" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+        </aside>
+
+        <main class="chat">
+            <!-- CHAT TOPBAR: shows current chat title + options menu -->
+            <div class="chat-topbar" role="region" aria-label="Chat controls">
+                <div class="chat-title-wrap">
+                    <span id="chatTitle" class="chat-title">New chat</span>
+                    <small id="chatSubtitle" class="chat-subtitle">— Sera</small>
+                </div>
+
+                <div class="chat-controls">
+                    <button id="chatOptionsBtn" class="icon-btn" aria-haspopup="true" aria-expanded="false"
+                        title="Chat options">⋯</button>
+
+                    <div id="chatOptionsMenu" class="chat-options-menu" role="menu" aria-hidden="true">
+                        <button id="renameChatBtn" class="menu-item" role="menuitem">Rename chat</button>
+                        <button id="deleteChatBtn" class="menu-item danger" role="menuitem">Delete chat</button>
+                    </div>
+                </div>
+            </div>
+
+            <section id="chatMessages" class="chat-messages"></section>
+
+            <form id="composer" class="composer">
+                <input id="userInput" type="text" placeholder="Type your message..." autocomplete="off" />
+                <button id="sendBtn" type="submit">Send</button>
+            </form>
+        </main>
+        <!-- Rename Modal -->
+        <div id="renameModal" class="modal-overlay" aria-hidden="true">
+            <div class="modal">
+                <h3>Rename chat</h3>
+                <input id="renameInput" type="text" placeholder="New chat title" />
+                <div class="modal-actions">
+                    <button id="renameCancel" class="btn">Cancel</button>
+                    <button id="renameSave" class="btn primary">Save</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delete Confirmation Modal -->
+        <div id="deleteModal" class="modal-overlay" aria-hidden="true">
+            <div class="modal">
+                <h3>Delete chat ?</h3>
+                <p>This will permanently delete this conversation and cannot be undone.</p>
+                <div class="modal-actions">
+                    <button id="deleteCancel" class="btn">Cancel</button>
+                    <button id="deleteConfirm" class="btn danger">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

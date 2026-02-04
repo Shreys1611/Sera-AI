@@ -1,0 +1,1092 @@
+/* ---------- Base / Theme ---------- */
+:root {
+    --bg-0: #0A0A0F;
+    --bg-1: #0E0D13;
+    --panel: #15121B;
+    --purple-1: #7B2CBF;
+    --purple-2: #9D4EDD;
+    --bubble-user: #9D4EDD;
+    --bubble-bot: #251428;
+    --text: #EAE0FF;
+    --muted: #BCA7E6;
+    --pink: #FF4FA3;
+    --ring: rgba(157, 78, 221, 0.45);
+}
+
+@font-face {
+    font-family: "KLCupid";
+    src: url("../font/KLCupid.ttf") format("truetype");
+    font-display: swap;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    background:
+        radial-gradient(1200px 300px at 75% 105%, rgba(157, 78, 221, .12), transparent 60%),
+        radial-gradient(800px 240px at 10% -10%, rgba(255, 79, 163, .08), transparent 60%),
+        var(--bg-0);
+    color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "KLCupid", sans-serif;
+    overflow: hidden;
+    /* chat & composer manage their own scroll */
+}
+
+/* Background particles canvas */
+#bg-particles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ---------- Splash ---------- */
+#splash-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    /* let particles show */
+}
+
+.splash-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.splash-logo {
+    width: 170px;
+    opacity: 0;
+    transform: translateX(-12px) scale(.96);
+    filter: drop-shadow(0 0 18px rgba(157, 78, 221, .45));
+}
+
+.splash-text {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.sera-name {
+    font-family: "KLCupid", cursive;
+    font-size: 8.8rem;
+    line-height: 1;
+    color: #E0AAFF;
+    text-shadow: 0 0 22px rgba(157, 78, 221, .55);
+    opacity: 0;
+    transform: translateX(10px) scale(.98);
+}
+
+/* Heart shared look */
+.heart-svg {
+    width: 56px;
+    height: 56px;
+    stroke: var(--pink);
+    fill: none;
+    filter: drop-shadow(0 0 10px rgba(255, 79, 163, .8));
+}
+
+/* This one starts hidden for the splash */
+.splash-heart {
+    opacity: 0;
+}
+
+/* ---------- App Layout ---------- */
+#app {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    min-width: 160px;
+    max-width: 240px;
+    border-right: 1px solid rgba(255, 255, 255, .06);
+    background: linear-gradient(180deg, rgba(157, 78, 221, .05), transparent 140px), var(--bg-1);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: linear-gradient(180deg, rgba(10, 10, 15, .7), rgba(10, 10, 15, .0));
+    backdrop-filter: blur(4px);
+    padding: 14px 14px 10px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, .05);
+}
+
+/* Collapsible sidebar toggle button */
+.sidebar-toggle {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 20;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 8px;
+    transition: background .15s;
+}
+
+.sidebar-toggle:hover {
+    background: rgba(157, 78, 221, 0.08);
+}
+
+/* Collapsed sidebar styles */
+.sidebar-collapsed {
+    width: 72px;
+    min-width: 72px;
+    max-width: 72px;
+    background: var(--bg-1);
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 18px;
+    position: relative;
+    z-index: 2;
+    transition: width .18s;
+}
+
+.collapsed-logo-wrap {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.collapsed-logo {
+    width: 64px;
+    height: 64px;
+    display: block;
+    margin: 0 auto;
+    filter: drop-shadow(0 0 8px rgba(157, 78, 221, .55));
+}
+
+.collapsed-heart {
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    width: 20px;
+    height: 20px;
+    transform: rotate(-18deg);
+    animation: pulse 1.6s infinite ease-in-out;
+}
+
+.collapsed-expand-btn {
+    position: absolute;
+    right: -10px;
+    bottom: -10px;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.collapsed-new-chat {
+    margin-top: 18px;
+    background: linear-gradient(90deg, #7B2CBF, #9D4EDD);
+    border: none;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(157, 78, 221, .18);
+    transition: background .18s;
+}
+
+.collapsed-new-chat:hover {
+    background: linear-gradient(180deg, rgba(157, 78, 221, .45), rgba(123, 44, 191, .35));
+}
+
+.collapsed-new-chat svg path {
+    stroke: #fff;
+}
+
+/* To make both buttons the same height for visual consistency */
+.new-chat,
+.collapsed-new-chat {
+    min-height: 38px;
+}
+
+/* Hide sidebar when collapsed */
+.sidebar.collapsed {
+    display: none !important;
+}
+
+/* Brand row */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.brand-logo {
+    height: 64px;
+    filter: drop-shadow(0 0 8px rgba(157, 78, 221, .55));
+}
+
+.brand-name {
+    font-family: "KLCupid", cursive;
+    font-size: 3.4rem;
+    color: #E0AAFF;
+    letter-spacing: .5px;
+}
+
+.brand-heart {
+    width: 32px;
+    height: 32px;
+    animation: pulse 1.8s infinite ease-in-out;
+    margin-left: -3.5px;
+}
+
+/* New chat button */
+.new-chat {
+    width: 100%;
+    padding: 12px 0px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    background: linear-gradient(180deg, rgba(157, 78, 221, .35), rgba(123, 44, 191, .25));
+    color: white;
+    cursor: pointer;
+    transition: transform .08s ease, background .2s ease, box-shadow .2s ease;
+    box-shadow: 0 0 0 0 var(--ring);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.new-chat:hover {
+    background: linear-gradient(180deg, rgba(157, 78, 221, .45), rgba(123, 44, 191, .35));
+}
+
+.new-chat:active {
+    transform: translateY(1px);
+    box-shadow: 0 0 0 4px var(--ring);
+}
+
+.convos {
+    flex: 1;
+    overflow: auto;
+    padding: 10px 8px;
+}
+
+.convos .empty {
+    color: var(--muted);
+    font-size: .9rem;
+    padding: 10px 8px;
+}
+
+/* Chat column */
+.chat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow: auto;
+    padding: 26px 26px 120px 26px;
+    /* bottom space for composer */
+}
+
+/* Bubbles */
+.message {
+    max-width: 780px;
+    width: fit-content;
+    padding: 14px 16px;
+    font-size: 1.05rem;
+    margin: 10px 0;
+    border-radius: 14px;
+    background: var(--bubble-bot);
+    color: var(--text);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .25);
+    word-break: break-word;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.message.user {
+    margin-left: auto;
+    background: linear-gradient(90deg, var(--bubble-user), #B37BFF);
+    color: white;
+}
+
+.message.bot {
+    margin-right: auto;
+    background: linear-gradient(180deg, rgba(157, 78, 221, .18), rgba(123, 44, 191, .12));
+}
+
+/* Composer */
+.composer {
+    position: sticky;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    gap: 12px;
+    padding: 16px 20px;
+    background: linear-gradient(180deg, transparent, rgba(10, 10, 15, .8) 40%);
+    border-top: 1px solid rgba(255, 255, 255, .06);
+}
+
+.composer input {
+    flex: 1;
+    min-height: 48px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    background: rgba(21, 18, 27, .75);
+    color: var(--text);
+    outline: none;
+    box-shadow: inset 0 0 0 0 var(--ring);
+}
+
+.composer input:focus {
+    box-shadow: inset 0 0 0 2px var(--ring);
+}
+
+.composer button {
+    min-width: 84px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, .15);
+    background: linear-gradient(180deg, rgba(157, 78, 221, .6), rgba(123, 44, 191, .5));
+    color: white;
+    cursor: pointer;
+    transition: transform .08s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.composer button:hover {
+    background: linear-gradient(180deg, rgba(157, 78, 221, .75), rgba(123, 44, 191, .65));
+}
+
+.composer button:active {
+    transform: translateY(1px);
+}
+
+/* Scrollbars (subtle) */
+.chat-messages::-webkit-scrollbar,
+.convos::-webkit-scrollbar {
+    width: 10px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb,
+.convos::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, .08);
+    border-radius: 8px;
+}
+
+.chat-topbar {
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    background: linear-gradient(180deg, rgba(10, 8, 12, 0.35), rgba(10, 8, 12, 0.0));
+    backdrop-filter: blur(4px);
+}
+
+.chat-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.chat-title {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: #F4E9FF;
+}
+
+.chat-subtitle {
+    font-size: 0.8rem;
+    color: rgba(234, 224, 255, 0.6);
+}
+
+/* controls (three-dot) */
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 1.5rem;
+    padding: 6px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.icon-btn:hover {
+    background: rgba(157, 78, 221, 0.06);
+}
+
+/* small dropdown menu */
+.chat-controls {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chat-options-menu {
+    position: absolute;
+    right: 0;
+    top: 46px;
+    min-width: 150px;
+    background: linear-gradient(180deg, rgba(20, 12, 25, 0.98), rgba(15, 10, 20, 0.95));
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    box-shadow: 0 8px 30px rgba(20, 6, 40, 0.6);
+    border-radius: 10px;
+    padding: 6px;
+    display: none;
+    /* toggled by JS */
+    z-index: 30;
+}
+
+.chat-options-menu.show {
+    display: block;
+}
+
+.chat-options-menu .menu-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.chat-options-menu .menu-item:hover {
+    background: rgba(157, 78, 221, 0.06);
+}
+
+.chat-options-menu .menu-item.danger {
+    color: #FF9ECF;
+}
+
+/* ---------- New chat button theme (sidebar) ---------- */
+.new-chat {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(90deg, #7B2CBF, #9D4EDD);
+    color: white;
+    cursor: pointer;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(123, 44, 191, 0.18), inset 0 -2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.new-chat:hover {
+    transform: translateY(-1px);
+}
+
+/* ---------- Modal overlay & modal ---------- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2, 2, 2, 0.6);
+    z-index: 100;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal {
+    width: min(420px, 92vw);
+    background: linear-gradient(180deg, rgba(18, 12, 20, 0.98), rgba(14, 10, 16, 0.96));
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.modal h3 {
+    margin: 0 0 8px 0;
+    color: #F0E8FF;
+    font-size: 1.05rem;
+}
+
+.modal p {
+    margin: 0 0 12px 0;
+    color: rgba(234, 224, 255, 0.7)
+}
+
+.modal input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #0b0a0f;
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    margin-bottom: 12px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.btn {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.btn.primary {
+    background: linear-gradient(90deg, #9D4EDD, #7B2CBF);
+    color: white;
+}
+
+.btn.danger {
+    background: linear-gradient(90deg, rgba(255, 79, 163, 0.16), rgba(255, 79, 163, 0.08));
+    color: #FF9ECF;
+    border: 1px solid rgba(255, 79, 163, 0.12);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+    .sidebar {
+        width: 84px;
+    }
+
+    .brand-name,
+    .brand-heart {
+        display: none;
+    }
+
+    .new-chat {
+        font-size: 0;
+    }
+
+    .new-chat::after {
+        content: "+ New";
+        font-size: 14px;
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 6px #ff4da6);
+    }
+
+    50% {
+        transform: scale(1.2);
+        filter: drop-shadow(0 0 12px #ff4da6);
+    }
+}
+
+/* ---------- Typing dots for Sera ---------- */
+.typing-dots {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(45, 20, 56, .85), rgba(29, 14, 36, .85));
+    color: #E0AAFF;
+}
+
+.typing-dots .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: .85;
+    transform: scale(.9);
+    animation: dotPulse 1s infinite ease-in-out;
+}
+
+.typing-dots .dot1 {
+    animation-delay: 0s;
+    background: #fff;
+}
+
+.typing-dots .dot2 {
+    animation-delay: 0.12s;
+    background: #ffd0ea;
+}
+
+.typing-dots .dot3 {
+    animation-delay: 0.24s;
+    background: #ff88c9;
+}
+
+@keyframes dotPulse {
+    0% {
+        transform: scale(.9);
+        opacity: .6
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 1
+    }
+
+    100% {
+        transform: scale(.9);
+        opacity: .6
+    }
+}
+
+/* ---------- Inline rename input ---------- */
+.conv-inline-input {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, .08);
+    background: rgba(10, 8, 12, .6);
+    color: var(--text);
+}
+
+/* ---------- simple context menu for convs ---------- */
+.conv-context-menu {
+    position: fixed;
+    z-index: 9999;
+    background: linear-gradient(180deg, #14081a, #0d0812);
+    border: 1px solid rgba(255, 255, 255, .06);
+    border-radius: 8px;
+    padding: 6px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .6);
+}
+
+.conv-context-menu button {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    background: transparent;
+    color: var(--text);
+    border: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+.conv-context-menu button.danger {
+    color: #FF98C6;
+}
+
+/* ---------- Snackbar ---------- */
+.sera-snackbar {
+    position: fixed;
+    right: 20px;
+    bottom: 24px;
+    background: linear-gradient(90deg, rgba(157, 78, 221, .95), rgba(123, 44, 191, .85));
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    box-shadow: 0 8px 30px rgba(10, 4, 20, .6);
+    z-index: 2000;
+}
+
+.sera-snackbar .sn-action {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, .14);
+    color: #fff;
+    padding: 6px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ---------- small visual polish for New chat/context etc ---------- */
+.new-chat {
+    transition: transform .08s ease, box-shadow .12s ease;
+    box-shadow: 0 8px 20px rgba(157, 78, 221, .12), inset 0 -2px 6px rgba(0, 0, 0, .15);
+}
+
+.conv-item.active {
+    outline: 2px solid rgba(157, 78, 221, .12);
+}
+
+.convos {
+    /* force vertical stacking and consistent spacing */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 8px;
+    /* keep some breathing room */
+}
+
+.conv-item,
+.convo,
+/* compatibility for alternate naming */
+.convo-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    /* full-row appearance */
+    padding: 12px 14px;
+    min-height: 60px;
+    /* larger base height */
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(24, 12, 30, 0.36), rgba(18, 9, 26, 0.28));
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    text-align: left;
+    font-size: 1rem;
+    line-height: 1.1;
+    cursor: pointer;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transition: transform .12s ease, background .18s ease, box-shadow .12s ease;
+    -webkit-appearance: none;
+    appearance: none;
+    /* normalize default button look */
+}
+
+.conv-item .conv-title {
+    font-weight: 600;
+    color: var(--text);
+    font-size: 1rem;
+    display: block;
+}
+
+.conv-item .conv-sub {
+    display: block;
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+/* Hover: subtle lift and brighter background */
+.conv-item:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(180deg, rgba(157, 78, 221, 0.06), rgba(123, 44, 191, 0.03));
+    box-shadow: 0 8px 20px rgba(123, 44, 191, 0.06);
+}
+
+/* Active / selected conversation */
+.conv-item.active {
+    background: linear-gradient(90deg, var(--purple-1), var(--purple-2));
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 12px 36px rgba(123, 44, 191, 0.14);
+    border-color: rgba(157, 78, 221, 0.12);
+    transform: none;
+}
+
+.conv-item:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(157, 78, 221, 0.14);
+}
+
+/* Ensure delete/rename icons or meta (if added) are placed on right side */
+.conv-item .meta {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* If your New Chat is still using .new-chat, make sure it's full width and matches style */
+.new-chat {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(90deg, var(--purple-1), var(--purple-2));
+    color: #fff;
+    cursor: pointer;
+    font-weight: 800;
+    box-shadow: 0 10px 26px rgba(123, 44, 191, 0.14);
+}
+
+.new-chat:hover {
+    transform: translateY(-3px);
+}
+
+.convos>* {
+    width: 100%;
+}
+
+/* Slightly larger 'empty' notice */
+.convos .empty {
+    font-size: 0.98rem;
+    padding: 14px 8px;
+    color: var(--muted);
+}
+
+/* Tweak for small screens: keep items readable but shorter */
+@media (max-width: 960px) {
+
+    .conv-item,
+    .convo,
+    .convo-item {
+        min-height: 50px;
+        padding: 10px 12px;
+        font-size: 0.95rem;
+    }
+}
+
+#userInput,
+.chat-input,
+.composer input,
+.composer textarea,
+textarea#userInput {
+    flex: 1;
+    min-height: 56px;
+    /* bigger base height */
+    max-height: 320px;
+    /* allowed max for auto grow */
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(157, 78, 221, 0.16);
+    background: linear-gradient(180deg, rgba(10, 8, 12, 0.9), rgba(16, 10, 18, 0.92));
+    color: var(--text);
+    font-size: 18px;
+    /* larger readable text */
+    line-height: 1.4;
+    outline: none;
+    resize: none;
+    box-shadow: inset 0 -2px 12px rgba(0, 0, 0, 0.45);
+    transition: box-shadow .12s ease;
+}
+
+#userInput::placeholder,
+.composer input::placeholder,
+.composer textarea::placeholder {
+    color: rgba(234, 224, 255, 0.36);
+}
+
+#userInput:focus,
+.composer input:focus,
+.composer textarea:focus,
+.chat-input:focus {
+    box-shadow: inset 0 0 0 2px rgba(157, 78, 221, 0.18);
+}
+
+/* Increase minimum width of composer send area so entire composer feels roomy */
+.composer {
+    gap: 12px;
+    padding: 14px 20px;
+}
+
+/* The send button uses existing .composer button styles; ensure min width and look */
+.composer button {
+    min-width: 96px;
+    font-size: 1rem;
+    padding: 10px 16px;
+    border-radius: 12px;
+}
+
+/* ---------------- Typing indicator (flexible naming) ----------------
+   Both .typing-dots (dot blocks) and .typing-indicator (text + small dots)
+   are supported by the JS variants used across the app.
+---------------------------------------------------------------------------- */
+
+.typing-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    color: var(--muted);
+    background: linear-gradient(180deg, rgba(29, 14, 36, 0.96), rgba(45, 20, 56, 0.96));
+    font-size: 0.95rem;
+    font-style: italic;
+}
+
+.typing-indicator .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(234, 224, 255, 0.9);
+    opacity: 0.9;
+    animation: typingBlink 1.1s infinite ease-in-out;
+}
+
+.typing-indicator .dot:nth-child(2) {
+    animation-delay: .12s;
+}
+
+.typing-indicator .dot:nth-child(3) {
+    animation-delay: .24s;
+}
+
+@keyframes typingBlink {
+
+    0%,
+    80%,
+    100% {
+        opacity: 0.25;
+        transform: scale(.8);
+    }
+
+    40% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* Keep the previously provided .typing-dots animations as well (compat) */
+.typing-dots {
+    /* already declared above earlier; ensure larger dots if used */
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(45, 20, 56, .85), rgba(29, 14, 36, .85));
+    color: #E0AAFF;
+}
+
+.typing-dots .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    animation: dotPulse 1s infinite ease-in-out;
+}
+
+.typing-dots .dot1 {
+    animation-delay: 0s;
+    background: #fff;
+}
+
+.typing-dots .dot2 {
+    animation-delay: 0.12s;
+    background: #ffd0ea;
+}
+
+.typing-dots .dot3 {
+    animation-delay: 0.24s;
+    background: #ff88c9;
+}
+
+/* ---------------- Snackbar & Context menu (re-declared to ensure presence) ---------------- */
+.sera-snackbar {
+    position: fixed;
+    right: 20px;
+    bottom: 24px;
+    background: linear-gradient(90deg, rgba(157, 78, 221, 0.95), rgba(123, 44, 191, 0.85));
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    box-shadow: 0 8px 30px rgba(10, 4, 20, 0.6);
+    z-index: 2000;
+}
+
+.sera-snackbar .sn-action {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #fff;
+    padding: 6px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.conv-context-menu {
+    position: fixed;
+    z-index: 9999;
+    background: linear-gradient(180deg, #14081a, #0d0812);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+    padding: 6px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6);
+}
+
+.conv-context-menu button {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    background: transparent;
+    color: var(--text);
+    border: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+.conv-context-menu button.danger {
+    color: #FF98C6;
+}
+
+/* ---------------- Utility & small polish ---------------- */
+.conv-item .meta {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.convos>* {
+    width: 100%;
+}
+
+/* responsive tweak reiteration so stacked items still readable */
+@media (max-width: 880px) {
+    .sidebar {
+        width: 84px;
+    }
+
+    .brand-name,
+    .brand-heart {
+        display: none;
+    }
+
+    .conv-item,
+    .convo,
+    .convo-item {
+        min-height: 48px;
+        padding: 10px 12px;
+        font-size: 0.95rem;
+    }
+
+    #userInput,
+    .composer input,
+    .composer textarea {
+        font-size: 15px;
+    }
+}
+
+/* End of style.css */
